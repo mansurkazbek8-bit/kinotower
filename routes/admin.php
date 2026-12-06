@@ -1,0 +1,25 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Маршруты админ-панели. Подключаются в App\Providers\RouteServiceProvider
+| с префиксом /admin и группой посредников "admin".
+*/
+
+// Вход / выход
+Route::middleware('guest:admin')->group(function () {
+    Route::get('/login', [AuthController::class, 'index'])->name('admin.login');
+    Route::post('/login', [AuthController::class, 'login'])->name('admin.login.submit');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth:admin')
+    ->name('admin.logout');
+
+// Страницы, доступные только авторизованному администратору
+Route::middleware('auth:admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('home');
+});
