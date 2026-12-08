@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,4 +40,9 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
     // Задание 4. Жанры фильма (вложенный ресурс films/{film}/categories)
     Route::resource('films.categories', CategoryFilmController::class)
         ->only(['index', 'create', 'store', 'destroy']);
+
+    // Задание 5. Пользователи: список, удаление, восстановление удалённых
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::patch('users/{id}/restore', [UserController::class, 'restore'])->whereNumber('id')->name('users.restore');
 });
