@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FilmController;
@@ -34,4 +35,8 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
 
     // Задание 3. CRUD фильмов
     Route::resource('films', FilmController::class);
+
+    // Задание 4. Жанры фильма (вложенный ресурс films/{film}/categories)
+    Route::resource('films.categories', CategoryFilmController::class)
+        ->only(['index', 'create', 'store', 'destroy']);
 });
