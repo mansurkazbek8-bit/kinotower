@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,4 +31,7 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
 
     // Задание 2. CRUD жанров
     Route::resource('categories', CategoryController::class)->except(['show']);
+
+    // Задание 3. CRUD фильмов
+    Route::resource('films', FilmController::class);
 });
