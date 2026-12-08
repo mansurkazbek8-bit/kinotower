@@ -67,7 +67,16 @@
                 @forelse ($films as $film)
                     <tr>
                         <td>{{ $film->id }}</td>
-                        <td><a href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a></td>
+                        <td>
+                            <div class="kt-film-cell">
+                                @if ($film->link_img)
+                                    <img src="{{ $film->link_img }}" alt="" class="film-thumb" loading="lazy">
+                                @else
+                                    <span class="film-thumb film-thumb-empty"><i class="fas fa-film"></i></span>
+                                @endif
+                                <a href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a>
+                            </div>
+                        </td>
                         <td>{{ $film->country->name }}</td>
                         <td>{{ $film->year_of_issue }}</td>
                         <td class="text-nowrap">{{ $film->duration }} мин</td>

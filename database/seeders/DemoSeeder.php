@@ -48,9 +48,11 @@ class DemoSeeder extends Seeder
         $countries = Country::pluck('id', 'name');
         $categories = Category::pluck('id', 'name');
 
-        foreach ($films as [$name, $country, $duration, $year, $age, $genres]) {
+        foreach ($films as $i => [$name, $country, $duration, $year, $age, $genres]) {
             $film = Film::factory()->create([
                 'name' => $name,
+                // Постеры лежат в public/posters (film-01.jpg ... film-24.jpg)
+                'link_img' => url(sprintf('posters/film-%02d.jpg', $i + 1)),
                 'country_id' => $countries[$country],
                 'duration' => $duration,
                 'year_of_issue' => $year,

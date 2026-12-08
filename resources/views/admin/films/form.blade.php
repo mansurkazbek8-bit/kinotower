@@ -64,6 +64,8 @@
                     <input type="url" id="link_img" name="link_img" maxlength="255" class="form-control @error('link_img') is-invalid @enderror"
                            value="{{ old('link_img', $film->link_img) }}" placeholder="https://...">
                     @error('link_img')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    <img id="poster-preview" src="{{ old('link_img', $film->link_img) }}" alt="Постер"
+                         class="film-thumb mt-2" style="width:90px;height:135px;{{ old('link_img', $film->link_img) ? '' : 'display:none' }}">
                 </div>
                 <div class="form-group">
                     <label for="link_kinopoisk">Ссылка на Кинопоиск</label>
@@ -85,3 +87,14 @@
         </form>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        // Предпросмотр постера по введённой ссылке
+        document.getElementById('link_img').addEventListener('input', function () {
+            const img = document.getElementById('poster-preview');
+            img.src = this.value;
+            img.style.display = this.value ? '' : 'none';
+        });
+    </script>
+@endpush

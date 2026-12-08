@@ -19,14 +19,17 @@ class DashboardController extends Controller
         $link = fn (string $name) => Route::has($name) ? route($name) : null;
 
         $stats = [
-            ['label' => 'Фильмы', 'count' => Film::count(), 'icon' => 'fa-film', 'color' => 'bg-info', 'url' => $link('admin.films.index')],
-            ['label' => 'Жанры', 'count' => Category::count(), 'icon' => 'fa-tags', 'color' => 'bg-success', 'url' => $link('admin.categories.index')],
-            ['label' => 'Страны', 'count' => Country::count(), 'icon' => 'fa-globe', 'color' => 'bg-primary', 'url' => $link('admin.countries.index')],
-            ['label' => 'Пользователи', 'count' => User::count(), 'icon' => 'fa-users', 'color' => 'bg-warning', 'url' => $link('admin.users.index')],
-            ['label' => 'Отзывы на модерации', 'count' => Review::where('is_approved', 0)->count(), 'icon' => 'fa-comments', 'color' => 'bg-danger', 'url' => $link('admin.reviews.index')],
-            ['label' => 'Оценки', 'count' => Rating::count(), 'icon' => 'fa-star', 'color' => 'bg-secondary', 'url' => $link('admin.ratings.index')],
+            ['label' => 'Фильмы', 'count' => Film::count(), 'icon' => 'fa-film', 'color' => 'kt-c-violet', 'url' => $link('admin.films.index')],
+            ['label' => 'Жанры', 'count' => Category::count(), 'icon' => 'fa-tags', 'color' => 'kt-c-green', 'url' => $link('admin.categories.index')],
+            ['label' => 'Страны', 'count' => Country::count(), 'icon' => 'fa-globe-europe', 'color' => 'kt-c-blue', 'url' => $link('admin.countries.index')],
+            ['label' => 'Пользователи', 'count' => User::count(), 'icon' => 'fa-user-friends', 'color' => 'kt-c-orange', 'url' => $link('admin.users.index')],
+            ['label' => 'Отзывы на модерации', 'count' => Review::where('is_approved', 0)->count(), 'icon' => 'fa-comment-dots', 'color' => 'kt-c-pink', 'url' => $link('admin.reviews.index')],
+            ['label' => 'Оценки', 'count' => Rating::count(), 'icon' => 'fa-star', 'color' => 'kt-c-teal', 'url' => $link('admin.ratings.index')],
         ];
 
-        return view('admin.dashboard', compact('stats'));
+        // Последние добавленные фильмы с постерами
+        $latestFilms = Film::withAvg('ratings', 'ball')->latest('id')->take(8)->get();
+
+        return view('admin.dashboard', compact('stats', 'latestFilms'));
     }
 }

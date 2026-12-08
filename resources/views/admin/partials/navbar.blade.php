@@ -4,19 +4,21 @@
             <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="{{ url('admin') }}" class="nav-link">Главная</a>
+            <a href="{{ url('admin') }}" class="nav-link">Панель управления</a>
         </li>
     </ul>
 
-    <ul class="navbar-nav ml-auto">
+    <ul class="navbar-nav ml-auto align-items-center">
         @auth('admin')
-            <li class="nav-item d-flex align-items-center mr-3 text-muted">
-                <i class="fas fa-user-shield mr-2"></i> {{ auth('admin')->user()->name }}
+            @php($admin = auth('admin')->user())
+            <li class="nav-item kt-user">
+                <span class="kt-avatar">{{ mb_strtoupper(mb_substr($admin->name, 0, 1)) }}</span>
+                <span class="d-none d-md-inline">{{ $admin->name }}</span>
             </li>
             <li class="nav-item">
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm mt-1">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
                         <i class="fas fa-sign-out-alt"></i> Выйти
                     </button>
                 </form>

@@ -9,7 +9,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-3">
-            <div class="card card-primary card-outline">
+            <div class="card">
                 <div class="card-body text-center">
                     @if ($film->link_img)
                         <img src="{{ $film->link_img }}" alt="{{ $film->name }}" class="film-poster mb-3">

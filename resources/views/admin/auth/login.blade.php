@@ -5,19 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход | Kinotower</title>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('adminlte/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
-<body class="hold-transition login-page">
-<div class="login-box">
-    <div class="card card-outline card-primary">
-        <div class="card-header text-center">
-            <a href="{{ url('admin/login') }}" class="h1"><i class="fas fa-film"></i> <b>Kino</b>tower</a>
+<body>
+<div class="kt-login">
+    <div class="kt-login-side">
+        <div class="kt-login-brand">
+            <span class="kt-logo"><i class="fas fa-play"></i></span> Kinotower
         </div>
-        <div class="card-body">
-            <p class="login-box-msg">Вход в панель администратора</p>
+        <div>
+            <h2>Управляйте онлайн-кинотеатром в одном месте</h2>
+            <p>Фильмы, жанры, страны, пользователи, отзывы и оценки — всё в админ-панели Kinotower.</p>
+            <div class="kt-login-strip">
+                @foreach ([1, 7, 9, 21, 19] as $n)
+                    <img src="{{ asset(sprintf('posters/film-%02d.jpg', $n)) }}" alt="">
+                @endforeach
+            </div>
+        </div>
+        <small style="opacity:.7">&copy; {{ date('Y') }} Kinotower</small>
+    </div>
+
+    <div class="kt-login-form">
+        <div class="kt-login-card">
+            <h1 class="mb-1">Вход в админ-панель</h1>
+            <p class="text-muted mb-4">Введите email и пароль администратора</p>
 
             @if ($errors->any())
                 <div class="alert alert-danger py-2">{{ $errors->first() }}</div>
@@ -25,36 +39,28 @@
 
             <form action="{{ route('admin.login.submit') }}" method="POST">
                 @csrf
-                <div class="input-group mb-3">
-                    <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="Email" required autofocus>
-                    <div class="input-group-append">
-                        <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="kt-field">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="admin@kinotower.kz" required autofocus>
                     </div>
                 </div>
-                <div class="input-group mb-3">
-                    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Пароль" required>
-                    <div class="input-group-append">
-                        <div class="input-group-text"><span class="fas fa-lock"></span></div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="kt-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="••••••••" required>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-7">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="remember" name="remember">
-                            <label for="remember">Запомнить меня</label>
-                        </div>
-                    </div>
-                    <div class="col-5">
-                        <button type="submit" class="btn btn-primary btn-block">Войти</button>
-                    </div>
+                <div class="custom-control custom-checkbox mb-4">
+                    <input type="checkbox" class="custom-control-input" id="remember" name="remember">
+                    <label class="custom-control-label" for="remember">Запомнить меня</label>
                 </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти <i class="fas fa-arrow-right ml-1"></i></button>
             </form>
         </div>
     </div>
 </div>
-
-<script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
-<script src="{{ asset('adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
 </body>
 </html>
