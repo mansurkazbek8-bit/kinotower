@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,4 +23,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Страницы, доступные только авторизованному администратору
 Route::middleware('auth:admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('home');
+
+    // Задание 1. CRUD стран (просмотр отдельной страны не нужен)
+    Route::resource('countries', CountryController::class)->except(['show']);
 });
