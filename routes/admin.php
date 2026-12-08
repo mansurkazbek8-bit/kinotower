@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -26,4 +27,7 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
 
     // Задание 1. CRUD стран (просмотр отдельной страны не нужен)
     Route::resource('countries', CountryController::class)->except(['show']);
+
+    // Задание 2. CRUD жанров
+    Route::resource('categories', CategoryController::class)->except(['show']);
 });
