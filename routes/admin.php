@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\ReviewFilmController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,4 +46,10 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
     Route::get('users', [UserController::class, 'index'])->name('users.index');
     Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::patch('users/{id}/restore', [UserController::class, 'restore'])->whereNumber('id')->name('users.restore');
+
+    // Задание 6. Отзывы: все / выбранного фильма, одобрение, удаление
+    Route::get('reviews', [ReviewFilmController::class, 'index'])->name('reviews.index');
+    Route::get('films/{film}/reviews', [ReviewFilmController::class, 'index'])->name('films.reviews');
+    Route::patch('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('reviews.approved');
+    Route::delete('reviews/{review}', [ReviewFilmController::class, 'destroy'])->name('reviews.destroy');
 });
