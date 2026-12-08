@@ -70,7 +70,7 @@
                         <td><a href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a></td>
                         <td>{{ $film->country->name }}</td>
                         <td>{{ $film->year_of_issue }}</td>
-                        <td>{{ $film->duration }} мин</td>
+                        <td class="text-nowrap">{{ $film->duration }} мин</td>
                         <td><span class="badge badge-secondary">{{ $film->age }}+</span></td>
                         <td>
                             @foreach ($film->categories as $category)
