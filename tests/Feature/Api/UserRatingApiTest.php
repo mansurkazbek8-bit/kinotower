@@ -20,6 +20,7 @@ class UserRatingApiTest extends ApiTestCase
         $this->film = Film::factory()->create(['name' => 'Black Mirror']);
     }
 
+    // Тест: Новая оценка: 201, score = 5
     public function test_add_rating(): void
     {
         $user = $this->actingAsUser();
@@ -33,6 +34,7 @@ class UserRatingApiTest extends ApiTestCase
         $this->assertDatabaseHas('ratings', ['user_id' => $user->id, 'film_id' => $this->film->id, 'ball' => 5]);
     }
 
+    // Тест: Повторная оценка того же фильма — 401 "Score exist"
     public function test_second_rating_for_same_film_returns_score_exist(): void
     {
         $user = $this->actingAsUser();
@@ -43,6 +45,7 @@ class UserRatingApiTest extends ApiTestCase
             ->assertExactJson(['status' => 'invalid', 'message' => 'Score exist']);
     }
 
+    // Тест: Оценка вне диапазона 1–5 или несуществующий фильм — 422
     public function test_add_rating_validation(): void
     {
         $user = $this->actingAsUser();
@@ -56,6 +59,7 @@ class UserRatingApiTest extends ApiTestCase
             ->assertJsonValidationErrors(['ball']);
     }
 
+    // Тест: Список своих оценок
     public function test_user_ratings_list(): void
     {
         $user = $this->actingAsUser();
@@ -68,6 +72,7 @@ class UserRatingApiTest extends ApiTestCase
             ->assertJsonPath('ratings.0.film.name', 'Black Mirror');
     }
 
+    // Тест: Оценки несуществующего пользователя — 404
     public function test_ratings_of_wrong_user_return_404(): void
     {
         $this->actingAsUser();
@@ -77,6 +82,7 @@ class UserRatingApiTest extends ApiTestCase
             ->assertExactJson(['message' => 'User not found']);
     }
 
+    // Тест: Удаление своей оценки — 204
     public function test_delete_rating(): void
     {
         $user = $this->actingAsUser();
@@ -88,6 +94,7 @@ class UserRatingApiTest extends ApiTestCase
         $this->assertDatabaseMissing('ratings', ['id' => $rating->id]);
     }
 
+    // Тест: Удаление несуществующей оценки — 404 "Rating not found"
     public function test_delete_wrong_rating_returns_404(): void
     {
         $user = $this->actingAsUser();

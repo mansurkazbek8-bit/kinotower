@@ -11,6 +11,7 @@ use App\Models\Film;
  */
 class DictionaryApiTest extends ApiTestCase
 {
+    // Тест: Жанры: родительский жанр и количество фильмов
     public function test_categories_with_parent_and_film_count(): void
     {
         $action = Category::create(['name' => 'Боевик']);
@@ -31,6 +32,7 @@ class DictionaryApiTest extends ApiTestCase
             ]);
     }
 
+    // Тест: Страны: количество фильмов
     public function test_countries_with_film_count(): void
     {
         $usa = Country::create(['name' => 'США']);
@@ -43,6 +45,7 @@ class DictionaryApiTest extends ApiTestCase
             ->assertJsonPath('countries.1.filmCount', 0);
     }
 
+    // Тест: Полы: Мужской и Женский
     public function test_genders(): void
     {
         $this->getJson(self::API . '/genders')

@@ -10,18 +10,27 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /**
- * Закрытые эндпоинты профиля пользователя.
+ * Контроллер профиля пользователя (закрытые эндпоинты — нужен токен):
+ *   GET    /users/{id} — посмотреть профиль
+ *   PUT    /users      — изменить свои данные
+ *   DELETE /users      — удалить свой аккаунт
+ *
+ * $request->user() — пользователь, которому принадлежит токен из запроса.
  */
 class UserController extends Controller
 {
+    // ownUser(): проверка, что {id} из адреса существует и это сам владелец токена
     use ResolvesOwnUser;
 
-    /** GET /api/v1/users/{id} */
+    /**
+     * GET /api/v1/users/{id}
+     * Ответ: {id, fio, email, birthday, gender:{id,name}, reviewCount, ratingCount}
+     */
     public function show(Request $request, string $id): JsonResponse
     {
-        $user = $this->ownUser($request, $id)
-            ->load('gender')
-            ->loadCount(['reviews', 'ratings']);
+        $user = $this->ownUser($request, $id)       // 404 если нет, 403 если чужой
+            ->load('gender')                         // подгружаем пол
+            ->loadCount(['reviews', 'ratings']);     // считаем отзывы и оценки
 
         return response()->json([
             'id' => $user->id,
@@ -37,7 +46,10 @@ class UserController extends Controller
         ]);
     }
 
-    /** PUT /api/v1/users — обновление своих данных */
+    /**
+     * PUT /api/v1/users — обновление своих данных (fio, email, birthday, gender_id).
+     * Проверка полей — в UpdateUserRequest (email уникален, кроме своего же).
+     */
     public function update(UpdateUserRequest $request): JsonResponse
     {
         $request->user()->update($request->validated());
@@ -45,13 +57,18 @@ class UserController extends Controller
         return response()->json(['status' => 'success']);
     }
 
-    /** DELETE /api/v1/users — удаление своего аккаунта (мягкое) */
+    /**
+     * DELETE /api/v1/users — удаление своего аккаунта.
+     * Удаление «мягкое» (SoftDeletes): запись остаётся в БД с deleted_at,
+     * администратор может восстановить её в админке.
+     */
     public function destroy(Request $request): Response
     {
         $user = $request->user();
-        $user->tokens()->delete();
+        $user->tokens()->delete(); // все токены пользователя перестают работать
         $user->delete();
 
+        // 204 No Content — успешно, тело ответа пустое
         return response()->noContent();
     }
 }

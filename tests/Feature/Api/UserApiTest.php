@@ -9,6 +9,7 @@ use App\Models\User;
  */
 class UserApiTest extends ApiTestCase
 {
+    // Тест: Профиль: все поля по спецификации
     public function test_user_profile(): void
     {
         $user = $this->actingAsUser(['fio' => 'Ivanov Ivan', 'birthday' => '2006-04-15', 'gender_id' => 1]);
@@ -26,6 +27,7 @@ class UserApiTest extends ApiTestCase
             ]);
     }
 
+    // Тест: Чужой профиль — 403
     public function test_user_profile_of_another_user_is_forbidden(): void
     {
         $other = User::factory()->create();
@@ -34,6 +36,7 @@ class UserApiTest extends ApiTestCase
         $this->getJson(self::API . '/users/' . $other->id)->assertForbidden();
     }
 
+    // Тест: Несуществующий пользователь — 404 "User not found"
     public function test_user_profile_wrong_id_returns_404(): void
     {
         $this->actingAsUser();
@@ -43,6 +46,7 @@ class UserApiTest extends ApiTestCase
             ->assertExactJson(['message' => 'User not found']);
     }
 
+    // Тест: Изменение профиля: данные обновились в БД
     public function test_update_user(): void
     {
         $user = $this->actingAsUser();
@@ -59,6 +63,7 @@ class UserApiTest extends ApiTestCase
         $this->assertDatabaseHas('users', ['id' => $user->id, 'fio' => 'Petrov Petr', 'email' => 'petrov@petr.kz', 'gender_id' => 2]);
     }
 
+    // Тест: Изменение профиля с неверными данными / занятым email — 422
     public function test_update_user_validation(): void
     {
         User::factory()->create(['email' => 'busy@mail.kz']);
@@ -69,6 +74,7 @@ class UserApiTest extends ApiTestCase
             ->assertJsonValidationErrors(['fio', 'email', 'birthday', 'gender_id']);
     }
 
+    // Тест: Удаление аккаунта — 204, мягкое удаление
     public function test_delete_user(): void
     {
         $user = $this->actingAsUser();

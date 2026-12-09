@@ -40,6 +40,7 @@ class FilmApiTest extends ApiTestCase
         }
     }
 
+    // Тест: Список фильмов: код 200, JSON, есть page/size/total и все поля фильма
     public function test_films_list_has_pagination_fields_and_film_structure(): void
     {
         $this->getJson(self::API . '/films')
@@ -55,12 +56,14 @@ class FilmApiTest extends ApiTestCase
             ]]]);
     }
 
+    // Тест: По умолчанию сортировка по названию А→Я
     public function test_films_are_sorted_by_name_asc_by_default(): void
     {
         $this->getJson(self::API . '/films')
             ->assertJsonPath('films.*.name', ['Зелёная миля', 'Интерстеллар', 'Унесённые призраками']);
     }
 
+    // Тест: Пагинация: 2-я страница по 2 фильма — остаётся 1 фильм
     public function test_films_page_and_size(): void
     {
         $this->getJson(self::API . '/films?page=2&size=2')
@@ -71,12 +74,14 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonPath('films.0.name', 'Унесённые призраками');
     }
 
+    // Тест: Сортировка по году по убыванию
     public function test_films_sort_by_year_desc(): void
     {
         $this->getJson(self::API . '/films?sortBy=year&sortDir=desc')
             ->assertJsonPath('films.*.year_of_issue', [2014, 2001, 1999]);
     }
 
+    // Тест: Сортировка по среднему рейтингу
     public function test_films_sort_by_rating(): void
     {
         $user = User::factory()->create();
@@ -91,6 +96,7 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonPath('films.1.name', 'Интерстеллар');
     }
 
+    // Тест: Фильтр по стране, по жанру (с поджанрами) и поиск по названию
     public function test_films_filter_by_country_category_and_search(): void
     {
         $this->getJson(self::API . '/films?country=' . $this->japan->id)
@@ -109,6 +115,7 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonPath('films.0.name', 'Зелёная миля');
     }
 
+    // Тест: Неверные параметры (sortBy=abc, size=0) — ошибка 422
     public function test_films_invalid_query_parameters_return_422(): void
     {
         $this->getJson(self::API . '/films?sortBy=abc&sortDir=up&size=0')
@@ -116,6 +123,7 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonValidationErrors(['sortBy', 'sortDir', 'size']);
     }
 
+    // Тест: Один фильм по id: страна, жанры, дата в формате ISO-8601
     public function test_film_by_id(): void
     {
         $film = Film::where('name', 'Интерстеллар')->first();
@@ -129,6 +137,7 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonPath('created_at', fn ($value) => (bool) preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/', $value));
     }
 
+    // Тест: Несуществующий фильм — 404 "Film not found"
     public function test_film_by_wrong_id_returns_404(): void
     {
         $this->getJson(self::API . '/films/999')
@@ -136,6 +145,7 @@ class FilmApiTest extends ApiTestCase
             ->assertExactJson(['message' => 'Film not found']);
     }
 
+    // Тест: Отзывы к фильму: только одобренные
     public function test_film_reviews_return_only_approved(): void
     {
         $film = Film::first();
@@ -151,6 +161,7 @@ class FilmApiTest extends ApiTestCase
             ->assertJsonStructure(['reviews' => [['id', 'user' => ['id', 'fio'], 'message', 'created_at']]]);
     }
 
+    // Тест: Отзывы к несуществующему фильму — 404
     public function test_film_reviews_for_wrong_film_return_404(): void
     {
         $this->getJson(self::API . '/films/999/reviews')

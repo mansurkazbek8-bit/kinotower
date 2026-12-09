@@ -12,10 +12,14 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /**
- * Оценки пользователя: поставить, список, удалить.
+ * Контроллер оценок пользователя (закрытые эндпоинты — нужен токен):
+ *   GET    /users/{user-id}/ratings      — мои оценки
+ *   POST   /users/{user-id}/ratings      — поставить оценку фильму (1–5)
+ *   DELETE /users/{user-id}/ratings/{id} — удалить свою оценку
  */
 class UserRatingController extends Controller
 {
+    // ownUser(): 404 "User not found" если пользователя нет, 403 если это чужой пользователь
     use ResolvesOwnUser;
 
     /** GET /api/v1/users/{user-id}/ratings */
@@ -29,13 +33,17 @@ class UserRatingController extends Controller
         return response()->json(['ratings' => $ratings]);
     }
 
-    /** POST /api/v1/users/{user-id}/ratings */
+    /**
+     * POST /api/v1/users/{user-id}/ratings
+     * Поля проверяет StoreRatingRequest: film_id существует, ball от 1 до 5.
+     */
     public function store(StoreRatingRequest $request, string $userId): JsonResponse
     {
         $user = $this->ownUser($request, $userId);
         $filmId = $request->validated('film_id');
 
-        // Один пользователь может оценить фильм только один раз
+        // По спецификации один пользователь может оценить фильм только один раз.
+        // Повторная оценка — 401 {"status":"invalid","message":"Score exist"}
         if ($user->ratings()->where('film_id', $filmId)->exists()) {
             return response()->json([
                 'status' => 'invalid',
@@ -48,6 +56,7 @@ class UserRatingController extends Controller
             'ball' => $request->validated('ball'),
         ]);
 
+        // 201 Created
         return response()->json($this->toArray($rating->load('film:id,name')), 201);
     }
 
@@ -56,6 +65,7 @@ class UserRatingController extends Controller
     {
         $user = $this->ownUser($request, $userId);
 
+        // Ищем только среди своих оценок
         $rating = ctype_digit($id) ? $user->ratings()->find($id) : null;
 
         if (!$rating) {
@@ -64,9 +74,10 @@ class UserRatingController extends Controller
 
         $rating->delete();
 
-        return response()->noContent();
+        return response()->noContent(); // 204
     }
 
+    /** Формат оценки в ответе: {id, film:{id,name}, score, created_at}. В БД поле называется ball. */
     private function toArray(Rating $rating): array
     {
         return [

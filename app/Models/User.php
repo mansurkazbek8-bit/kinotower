@@ -17,6 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
+    // HasApiTokens (Laravel Sanctum) — даёт пользователю токены для REST API: createToken(), tokens()
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     protected $fillable = [
