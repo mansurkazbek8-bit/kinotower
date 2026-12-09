@@ -1,0 +1,33 @@
+meta {
+  name: Изменить профиль
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "fio": "Petrov Petr",
+    "email": "{{email}}",
+    "birthday": "2005-01-20",
+    "gender_id": 2
+  }
+}
+
+tests {
+  test("Статус 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("success", function () {
+    expect(res.getBody().status).to.equal("success");
+  });
+}

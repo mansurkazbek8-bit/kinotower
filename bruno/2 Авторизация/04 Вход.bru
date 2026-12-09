@@ -1,0 +1,34 @@
+meta {
+  name: Вход
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/signin
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "asdf1234"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setEnvVar("token", res.getBody().token);
+    bru.setEnvVar("userId", res.getBody().id);
+  }
+}
+
+tests {
+  test("Статус 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Выдан токен", function () {
+    expect(res.getBody().token).to.be.a("string");
+  });
+}

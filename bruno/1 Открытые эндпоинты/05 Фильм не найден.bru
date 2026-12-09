@@ -1,0 +1,20 @@
+meta {
+  name: Фильм не найден
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/films/999999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Статус 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+  test("Film not found", function () {
+    expect(res.getBody().message).to.equal("Film not found");
+  });
+}

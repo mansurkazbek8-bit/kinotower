@@ -1,0 +1,20 @@
+meta {
+  name: Отзывы к фильму
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/films/1/reviews
+  body: none
+  auth: none
+}
+
+tests {
+  test("Статус 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Массив reviews", function () {
+    expect(res.getBody().reviews).to.be.an("array");
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Удалить аккаунт
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Статус 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

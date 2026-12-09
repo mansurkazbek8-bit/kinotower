@@ -1,0 +1,21 @@
+meta {
+  name: Токен после выхода не работает
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Статус 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
