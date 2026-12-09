@@ -4,12 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Queue Connection Name
+    | Очередь по умолчанию
     |--------------------------------------------------------------------------
     |
-    | Laravel's queue supports a variety of backends via a single, unified
-    | API, giving you convenient access to each backend using identical
-    | syntax for each. The default queue connection is defined below.
+    | Подключение очереди задач по умолчанию. Laravel работает с разными
+    | очередями через единый интерфейс.
     |
     */
 
@@ -17,15 +16,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Queue Connections
+    | Подключения очередей
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the connection options for every queue backend
-    | used by your application. An example configuration is provided for
-    | each backend supported by Laravel. You're also free to add more.
+    | Настройки для каждого вида очереди задач, который использует приложение.
     |
-    | Drivers: "sync", "database", "beanstalkd", "sqs", "redis",
-    |          "deferred", "background", "failover", "null"
+    | Варианты: "sync", "database", "beanstalkd", "sqs", "redis",
     |
     */
 
@@ -93,12 +89,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Job Batching
+    | Пакеты задач
     |--------------------------------------------------------------------------
     |
-    | The following options configure the database and table that store job
-    | batching information. These options can be updated to any database
-    | connection and table which has been defined by your application.
+    | База данных и таблица для хранения информации о пакетах задач.
     |
     */
 
@@ -109,14 +103,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Failed Queue Jobs
+    | Неудачные задачи
     |--------------------------------------------------------------------------
     |
-    | These options configure the behavior of failed queue job logging so you
-    | can control how and where failed jobs are stored. Laravel ships with
-    | support for storing failed jobs in a simple file or in a database.
+    | Где и как хранить задачи очереди, которые завершились с ошибкой: в файле
+    | или в базе данных.
     |
-    | Supported drivers: "database-uuids", "dynamodb", "file", "null"
+    | Варианты: "database-uuids", "dynamodb", "file", "null"
     |
     */
 

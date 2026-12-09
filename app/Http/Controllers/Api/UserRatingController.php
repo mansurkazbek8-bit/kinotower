@@ -56,7 +56,6 @@ class UserRatingController extends Controller
             'ball' => $request->validated('ball'),
         ]);
 
-        // 201 Created
         return response()->json($this->toArray($rating->load('film:id,name')), 201);
     }
 
@@ -74,7 +73,7 @@ class UserRatingController extends Controller
 
         $rating->delete();
 
-        return response()->noContent(); // 204
+        return response()->noContent(); // 204 — удалено
     }
 
     /** Формат оценки в ответе: {id, film:{id,name}, score, created_at}. В БД поле называется ball. */

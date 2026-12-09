@@ -9,12 +9,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Log Channel
+    | Канал логов по умолчанию
     |--------------------------------------------------------------------------
     |
-    | This option defines the default log channel that is utilized to write
-    | messages to your logs. The value provided here should match one of
-    | the channels present in the list of "channels" configured below.
+    | Канал, в который пишутся сообщения лога. Значение должно совпадать с
+    | одним из каналов в списке channels ниже.
     |
     */
 
@@ -22,12 +21,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Deprecations Log Channel
+    | Канал логов устаревших функций
     |--------------------------------------------------------------------------
     |
-    | This option controls the log channel that should be used to log warnings
-    | regarding deprecated PHP and library features. This allows you to get
-    | your application ready for upcoming major versions of dependencies.
+    | Куда писать предупреждения об устаревших функциях PHP и библиотек.
+    | Помогает подготовить приложение к новым версиям.
     |
     */
 
@@ -38,15 +36,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Log Channels
+    | Каналы логов
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the log channels for your application. Laravel
-    | utilizes the Monolog PHP logging library, which includes a variety
-    | of powerful log handlers and formatters that you're free to use.
+    | Настройка каналов логов. Laravel использует библиотеку Monolog с разными
+    | обработчиками и форматами.
     |
-    | Available drivers: "single", "daily", "monthly", "slack", "syslog",
-    |                    "errorlog", "monolog", "custom", "stack"
+    | Варианты: "single", "daily", "monthly", "slack", "syslog",
     |
     */
 

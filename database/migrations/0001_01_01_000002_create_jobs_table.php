@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Создание таблиц (php artisan migrate).
      */
     public function up(): void
     {
@@ -48,7 +48,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Удаление таблиц (откат миграции).
      */
     public function down(): void
     {

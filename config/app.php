@@ -4,12 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Name
+    | Название приложения
     |--------------------------------------------------------------------------
     |
-    | This value is the name of your application, which will be used when the
-    | framework needs to place the application's name in a notification or
-    | other UI elements where an application name needs to be displayed.
+    | Название приложения. Laravel подставляет его в уведомления и другие
+    | места интерфейса, где нужно показать имя приложения.
     |
     */
 
@@ -17,12 +16,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Environment
+    | Окружение приложения
     |--------------------------------------------------------------------------
     |
-    | This value determines the "environment" your application is currently
-    | running in. This may determine how you prefer to configure various
-    | services the application utilizes. Set this in your ".env" file.
+    | Определяет, в каком «окружении» работает приложение (local, production и
+    | т.д.). От этого может зависеть настройка сервисов. Задаётся в файле
+    | .env.
     |
     */
 
@@ -30,12 +29,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Debug Mode
+    | Режим отладки
     |--------------------------------------------------------------------------
     |
-    | When your application is in debug mode, detailed error messages with
-    | stack traces will be shown on every error that occurs within your
-    | application. If disabled, a simple generic error page is shown.
+    | В режиме отладки при любой ошибке показывается подробное сообщение со
+    | стеком вызовов. Если режим выключен — показывается простая страница
+    | ошибки.
     |
     */
 
@@ -43,12 +42,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application URL
+    | Адрес приложения
     |--------------------------------------------------------------------------
     |
-    | This URL is used by the console to properly generate URLs when using
-    | the Artisan command line tool. You should set this to the root of
-    | the application so that it's available within Artisan commands.
+    | Используется консолью Artisan для правильного построения ссылок. Укажите
+    | корневой адрес приложения.
     |
     */
 
@@ -56,12 +54,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Timezone
+    | Часовой пояс
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
+    | Часовой пояс по умолчанию для функций даты и времени PHP. По умолчанию
+    | UTC — подходит для большинства случаев.
     |
     */
 
@@ -69,12 +66,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Locale Configuration
+    | Язык приложения
     |--------------------------------------------------------------------------
     |
-    | The application locale determines the default locale that will be used
-    | by Laravel's translation / localization methods. This option can be
-    | set to any locale for which you plan to have translation strings.
+    | Язык по умолчанию для переводов и локализации Laravel (в проекте — ru).
+    | Можно указать любой язык, для которого есть файлы переводов.
     |
     */
 
@@ -86,12 +82,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Encryption Key
+    | Ключ шифрования
     |--------------------------------------------------------------------------
     |
-    | This key is utilized by Laravel's encryption services and should be set
-    | to a random, 32 character string to ensure that all encrypted values
-    | are secure. You should do this prior to deploying the application.
+    | Ключ используется сервисами шифрования Laravel. Должен быть случайной
+    | строкой из 32 символов, чтобы зашифрованные данные были надёжно
+    | защищены. Задаётся до запуска приложения (php artisan key:generate).
     |
     */
 
@@ -107,14 +103,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Maintenance Mode Driver
+    | Драйвер режима обслуживания
     |--------------------------------------------------------------------------
     |
-    | These configuration options determine the driver used to determine and
-    | manage Laravel's "maintenance mode" status. The "cache" driver will
-    | allow maintenance mode to be controlled across multiple machines.
+    | Определяет, как Laravel хранит статус «режима обслуживания» (сайт
+    | временно недоступен). Драйвер cache позволяет управлять режимом сразу на
+    | нескольких серверах.
     |
-    | Supported drivers: "file", "cache", "array"
+    | Варианты: "file", "cache", "array"
     |
     */
 

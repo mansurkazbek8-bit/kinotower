@@ -48,7 +48,6 @@ class UserReviewController extends Controller
             'is_approved' => 0,
         ]);
 
-        // 201 Created
         return response()->json($this->toArray($review->load('film:id,name')), 201);
     }
 
@@ -66,7 +65,7 @@ class UserReviewController extends Controller
 
         $review->delete();
 
-        return response()->noContent(); // 204
+        return response()->noContent(); // 204 — удалено
     }
 
     /** Формат отзыва в ответе: {id, film:{id,name}, message, is_approved, created_at} */

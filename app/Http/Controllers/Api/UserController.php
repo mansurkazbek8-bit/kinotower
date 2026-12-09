@@ -68,7 +68,7 @@ class UserController extends Controller
         $user->tokens()->delete(); // все токены пользователя перестают работать
         $user->delete();
 
-        // 204 No Content — успешно, тело ответа пустое
+        // 204 — успешно удалено, тело ответа пустое
         return response()->noContent();
     }
 }

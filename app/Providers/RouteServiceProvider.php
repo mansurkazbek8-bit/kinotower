@@ -8,16 +8,15 @@ use Illuminate\Support\Facades\Route;
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * The path to the "home" route for your application.
-     *
-     * Typically, users are redirected here after authentication.
+     * Адрес «домашней» страницы — сюда обычно перенаправляют после входа.
      *
      * @var string
      */
     public const HOME = '/home';
 
     /**
-     * Define your route model bindings, pattern filters, and other route configuration.
+     * Подключение маршрутов админ-панели: файл routes/admin.php с префиксом /admin
+     * и группой посредников admin (сессии, CSRF).
      */
     public function boot(): void
     {

@@ -31,7 +31,7 @@ class AuthController extends Controller
         // Создаём пользователя. Пароль хешируется автоматически (cast 'hashed' в модели User).
         $user = User::create($request->validated());
 
-        // 201 Created — новая запись создана, сразу отдаём токен
+        // 201 — пользователь создан, сразу отдаём токен
         return response()->json($this->tokenResponse($user), 201);
     }
 
