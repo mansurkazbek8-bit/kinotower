@@ -25,7 +25,7 @@
                 <span class="info-box-icon bg-warning"><i class="fas fa-star"></i></span>
                 <div class="info-box-content">
                     <span class="info-box-text">Средний балл</span>
-                    <span class="info-box-number">{{ $summary->average ? number_format($summary->average, 1) : '—' }} / 10</span>
+                    <span class="info-box-number">{{ $summary->average ? number_format($summary->average, 1) : '—' }} / 5</span>
                 </div>
             </div>
         </div>

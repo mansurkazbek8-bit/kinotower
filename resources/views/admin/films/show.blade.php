@@ -21,7 +21,7 @@
                     <h5>
                         <i class="fas fa-star text-warning"></i>
                         {{ $film->ratings_avg_ball ? number_format($film->ratings_avg_ball, 1) : '—' }}
-                        <small class="text-muted">/ 10</small>
+                        <small class="text-muted">/ 5</small>
                     </h5>
                 </div>
             </div>

@@ -71,6 +71,15 @@ class DemoSeeder extends Seeder
 
         // Отзывы и оценки
         Review::factory(40)->create();
-        Rating::factory(80)->create();
+
+        // Оценки: каждый пользователь оценивает фильм не больше одного раза
+        $filmIds = Film::pluck('id');
+        $pairs = User::pluck('id')
+            ->crossJoin($filmIds)
+            ->shuffle()
+            ->take(80);
+        foreach ($pairs as [$userId, $filmId]) {
+            Rating::factory()->create(['user_id' => $userId, 'film_id' => $filmId]);
+        }
     }
 }

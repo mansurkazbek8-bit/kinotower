@@ -17,7 +17,8 @@ class RatingFactory extends Factory
         return [
             'film_id' => Film::query()->inRandomOrder()->value('id') ?? Film::factory(),
             'user_id' => User::query()->inRandomOrder()->value('id') ?? User::factory(),
-            'ball' => fake()->numberBetween(1, 10),
+            // Шкала оценок по спецификации API: от 1 до 5
+            'ball' => fake()->numberBetween(1, 5),
         ];
     }
 }
