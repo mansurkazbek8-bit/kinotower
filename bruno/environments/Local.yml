@@ -1,0 +1,14 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: http://127.0.0.1:8000/api/v1
+  - name: token
+    value: "-"
+  - name: userId
+    value: "0"
+  - name: email
+    value: "-"
+  - name: reviewId
+    value: "0"
+  - name: ratingId
+    value: "0"

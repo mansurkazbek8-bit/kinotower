@@ -1,0 +1,38 @@
+info:
+  name: Изменить профиль
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "fio": "Petrov Petr",
+        "email": "{{email}}",
+        "birthday": "2005-01-20",
+        "gender_id": 2
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("success", function () {
+          expect(res.getBody().status).to.equal("success");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,29 @@
+info:
+  name: Мои отзывы
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/{{userId}}/reviews"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Один отзыв", function () {
+          expect(res.getBody().reviews.length).to.equal(1);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

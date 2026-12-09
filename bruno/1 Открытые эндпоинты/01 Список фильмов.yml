@@ -1,0 +1,29 @@
+info:
+  name: Список фильмов
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/films"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Поля пагинации", function () {
+          const b = res.getBody(); expect(b.page).to.equal(1); expect(b.total).to.be.a("number"); expect(b.films).to.be.an("array");
+        });
+        test("Не больше 10 фильмов", function () {
+          expect(res.getBody().films.length).to.be.at.most(10);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

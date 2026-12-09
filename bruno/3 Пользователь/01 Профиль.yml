@@ -1,0 +1,29 @@
+info:
+  name: Профиль
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/{{userId}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Данные пользователя", function () {
+          const b = res.getBody(); expect(b.fio).to.equal("Ivanov Ivan"); expect(b).to.include.keys("gender", "reviewCount", "ratingCount");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

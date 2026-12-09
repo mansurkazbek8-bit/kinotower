@@ -1,0 +1,26 @@
+info:
+  name: Страны
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/countries"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Есть filmCount", function () {
+          expect(res.getBody().countries[0]).to.have.property("filmCount");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

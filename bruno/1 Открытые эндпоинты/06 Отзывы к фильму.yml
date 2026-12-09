@@ -1,0 +1,26 @@
+info:
+  name: Отзывы к фильму
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/films/1/reviews"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Массив reviews", function () {
+          expect(res.getBody().reviews).to.be.an("array");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,29 @@
+info:
+  name: Фильмы - поиск фильтр сортировка
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/films?page=1&size=5&sortBy=rating&sortDir=desc&country=0&category=0&search="
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("size не больше 5", function () {
+          expect(res.getBody().size).to.be.at.most(5);
+        });
+        test("Отсортировано по рейтингу (desc)", function () {
+          const f = res.getBody().films; for (let i = 1; i < f.length; i++) expect(f[i-1].ratingAvg).to.be.at.least(f[i].ratingAvg);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

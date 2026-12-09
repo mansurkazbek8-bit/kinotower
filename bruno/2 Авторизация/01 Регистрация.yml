@@ -1,0 +1,44 @@
+info:
+  name: Регистрация
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "fio": "Ivanov Ivan",
+        "email": "{{email}}",
+        "password": "asdf1234",
+        "birthday": "2006-04-15",
+        "gender_id": 1
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: bru.setEnvVar("email", "ivanov" + Date.now() + "@ivan.kz");
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) {
+          bru.setEnvVar("token", res.getBody().token);
+          bru.setEnvVar("userId", res.getBody().id);
+        }
+    - type: tests
+      code: |-
+        test("Статус 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("Выдан токен", function () {
+          expect(res.getBody().status).to.equal("success"); expect(res.getBody().token).to.be.a("string");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

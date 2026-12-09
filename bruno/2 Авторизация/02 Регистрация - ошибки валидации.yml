@@ -1,0 +1,36 @@
+info:
+  name: Регистрация - ошибки валидации
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "fio": "I",
+        "email": "{{email}}",
+        "password": "123",
+        "birthday": "abc",
+        "gender_id": 99
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 422", function () {
+          expect(res.getStatus()).to.equal(422);
+        });
+        test("Ошибки по полям", function () {
+          expect(res.getBody().errors).to.include.keys("fio", "email", "password", "birthday", "gender_id");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,38 @@
+info:
+  name: Добавить отзыв
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/{{userId}}/reviews"
+  body:
+    type: json
+    data: |-
+      {
+        "film_id": 1,
+        "message": "Очень хороший фильм!"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: if (res.getStatus() === 201) bru.setEnvVar("reviewId", res.getBody().id);
+    - type: tests
+      code: |-
+        test("Статус 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("Отзыв на модерации", function () {
+          expect(res.getBody().is_approved).to.equal(0);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

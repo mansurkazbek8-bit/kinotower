@@ -1,0 +1,26 @@
+info:
+  name: Полы
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{baseUrl}}/genders"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("Два пола", function () {
+          expect(res.getBody().genders.length).to.equal(2);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

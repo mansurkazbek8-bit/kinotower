@@ -1,0 +1,36 @@
+info:
+  name: Повторная оценка
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/{{userId}}/ratings"
+  body:
+    type: json
+    data: |-
+      {
+        "film_id": 1,
+        "ball": 4
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 401", function () {
+          expect(res.getStatus()).to.equal(401);
+        });
+        test("Score exist", function () {
+          expect(res.getBody().message).to.equal("Score exist");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

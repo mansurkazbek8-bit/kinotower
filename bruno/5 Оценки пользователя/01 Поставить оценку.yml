@@ -1,0 +1,38 @@
+info:
+  name: Поставить оценку
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/{{userId}}/ratings"
+  body:
+    type: json
+    data: |-
+      {
+        "film_id": 1,
+        "ball": 5
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: if (res.getStatus() === 201) bru.setEnvVar("ratingId", res.getBody().id);
+    - type: tests
+      code: |-
+        test("Статус 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("score = 5", function () {
+          expect(res.getBody().score).to.equal(5);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

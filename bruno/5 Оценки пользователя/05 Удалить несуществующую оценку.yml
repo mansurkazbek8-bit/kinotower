@@ -1,0 +1,29 @@
+info:
+  name: Удалить несуществующую оценку
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/{{userId}}/ratings/999999"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Статус 404", function () {
+          expect(res.getStatus()).to.equal(404);
+        });
+        test("Rating not found", function () {
+          expect(res.getBody().message).to.equal("Rating not found");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
